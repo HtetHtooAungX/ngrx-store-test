@@ -1,0 +1,75 @@
+<form [formGroup]="uploadForm">
+  <nz-form-item>
+    <nz-form-control nzErrorTip="Please input book name!">
+      <nz-input-group nzPrefixIcon="book">
+        <input type="text" nz-input formControlName="name" placeholder="Book Name" />
+      </nz-input-group>
+    </nz-form-control>
+  </nz-form-item>
+  <nz-form-item>
+    <nz-form-control nzErrorTip="Please input author name!">
+      <nz-input-group nzPrefixIcon="user">
+        <input type="text" nz-input formControlName="author" placeholder="Author Name" />
+      </nz-input-group>
+    </nz-form-control>
+  </nz-form-item>
+  <nz-form-item>
+    <nz-form-control>
+      <nz-input-group>
+        <nz-upload class="avatar-uploader" nzName="avatar" nzListType="picture-card" [nzShowUploadList]="false"
+          [nzBeforeUpload]="beforeUpload">
+          @if (!avatarUrl) {
+          <nz-icon class="upload-icon" [nzType]="loading ? 'loading' : 'plus'" />
+          <div class="ant-upload-text">Upload</div>
+          } @else {
+          <img [src]="avatarUrl" style="width: 100%" />
+          }
+        </nz-upload>
+      </nz-input-group>
+    </nz-form-control>
+  </nz-form-item>
+  <button nz-button nzType="primary" [nzLoading]="loading" (click)="handleUpload()" [disabled]="!avatarUrl">
+    {{ loading ? 'Uploading' : 'Start Upload' }}
+  </button>
+</form>
+
+<div class="ghost-background">
+  <button nz-button nzType="primary" nzGhost (click)="redirect()">Go to tasks</button>
+  <button nz-button nzType="primary" nzDanger (click)="logout()">logout</button>
+</div>
+
+<form [formGroup]="searchForm">
+  <div>
+      <select formControlName="size">
+          <option [value]="1">1</option>
+          <option [value]="3">3</option>
+          <option [value]="5">5</option>
+          <option [value]="10">10</option>
+      </select>
+  </div>
+  <div>
+      <select formControlName="colName">
+          <option value="default">default</option>
+          <option value="id">id</option>
+          <option value="name">name</option>
+          <option value="author">author</option>
+      </select>
+  </div>
+  <div>
+      <select formControlName="descending">
+          <option value="false">ascending</option>
+          <option value="true">descending</option>
+      </select>
+  </div>
+</form>
+
+@for (bookUpload of bookUploads; track bookUpload.id) {
+  <div>
+    <h3>{{ bookUpload.id }} {{ bookUpload.name }}</h3>
+    <p>{{ bookUpload.author }}</p>
+    <button (click)="showMore(bookUpload.id)">show more...</button>
+</div>
+}
+@for (link of links; track link) {
+  <button (click)="invoke(link)" [disabled]="currentPage === link">{{ link+1 }}</button>
+}

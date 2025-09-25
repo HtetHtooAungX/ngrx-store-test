@@ -1,0 +1,33 @@
+@if (!task) {
+    <form class="mt-5" [formGroup]="taskForm" (submit)="submitFormAction()">
+        <input type="number" formControlName="id" hidden>
+        <div class="mb-3">
+            <label for="name">Name : </label>
+            <input class="form-control" type="text" formControlName="name" id="name">
+        </div>
+        <div class="mb-3">
+            <label for="description">Description : </label>
+            <input class="form-control" type="text" formControlName="description" id="description">
+        </div>
+        <button type="submit" [disabled]="taskForm.invalid">Add Task</button>
+    </form>
+    <button (click)="goBack()">Back</button>
+} @else {
+    <form class="mt-5" [formGroup]="taskForm" (submit)="updateFormAction()">
+        <input type="number" formControlName="id" hidden>
+        <div class="mb-3">
+            <label for="name">Name : </label>
+            <input class="form-control" type="text" formControlName="name" id="name">
+        </div>
+        <div class="mb-3">
+            <label for="description">Description : </label>
+            <input class="form-control" type="text" formControlName="description" id="description">
+        </div>
+        <button type="submit" [disabled]="taskForm.invalid">Update Task</button>
+    </form>
+    <button (click)="goBack()">Back</button>
+}
+
+
+
+

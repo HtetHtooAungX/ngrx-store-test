@@ -1,0 +1,37 @@
+<button [routerLink]="['/tasks']">Go To Tasks</button>
+<button (click)="logout()">Log Out</button>
+
+<form [formGroup]="searchForm">
+    <div>
+        <select formControlName="size">
+            <option [value]="1">1</option>
+            <option [value]="3">3</option>
+            <option [value]="5">5</option>
+            <option [value]="10">10</option>
+        </select>
+    </div>
+    <div>
+        <select formControlName="colName">
+            <option value="default">default</option>
+            <option value="id">id</option>
+            <option value="name">name</option>
+            <option value="author">author</option>
+        </select>
+    </div>
+    <div>
+        <select formControlName="descending">
+            <option value="false">ascending</option>
+            <option value="true">descending</option>
+        </select>
+    </div>
+</form>
+
+@for (book of books; track book.id) {
+    <div>
+        <h3>{{ book.id }} {{ book.name }}</h3>
+        <p>{{ book.author }}</p>
+    </div>
+}
+@for (link of links; track link) {
+    <button (click)="invoke(link)" [disabled]="currentPage === link">{{ link+1 }}</button>
+}

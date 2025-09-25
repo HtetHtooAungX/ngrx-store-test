@@ -1,0 +1,10 @@
+<div>
+    @for (task of tasks; track task.id) {
+    <h3>{{ task.name }}</h3>
+    <p>{{ task.description }}</p>
+    <button (click)="updateTask(task)">Update</button>
+    <button (click)="deleteTask(task.id)">Delete</button>
+    }    
+</div>
+<button (click)="addTask()">Add Task</button>
+{{ taskLength$ | async }}

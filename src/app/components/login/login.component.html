@@ -1,0 +1,11 @@
+<form class="mt-5" [formGroup]="loginForm" (submit)="submitFormAction()">
+    <div class="mb-3">
+        <label>Username : </label>
+        <input class="form-control" type="text" formControlName="username">
+    </div>
+    <div class="mb-3">
+        <label>Password : </label>
+        <input class="form-control" type="text" formControlName="password">
+    </div>
+    <button class="mb-3 w-100 btn btn-info" type="submit">Login</button>
+</form>

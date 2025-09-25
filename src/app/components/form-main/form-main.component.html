@@ -1,0 +1,11 @@
+<app-reactive-form></app-reactive-form>
+<div>
+    @for (task of (tasks$ | async ); track task.id) {
+    <div class="card">
+        <h3>{{ task.name }}</h3>
+        <p>{{ task.description }}</p>
+        <button [routerLink]="[task.id]">Update</button>
+        <button (click)="deleteTask(task.id)">Delete</button>
+    </div>
+    }
+</div>

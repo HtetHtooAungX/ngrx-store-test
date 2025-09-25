@@ -1,0 +1,10 @@
+<button (click)="pullBookTrigger()">Pull</button>
+<button [routerLink]="['tasks']">Go To Tasks</button>
+<button (click)="logout()">Log Out</button>
+
+@for (book of ( books$ | async ); track $index) {
+    <div>
+        <h3>{{ book.id }} {{ book.name }}</h3>
+        <p>{{ book.author }}</p>
+    </div>
+}
